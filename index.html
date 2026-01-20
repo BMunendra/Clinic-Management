@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>HealthCare Clinic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <h2 class="logo">HealthCare</h2>
+
+    <ul class="nav-links">
+      <li onclick="showPage('home')">Home</li>
+      <li onclick="showPage('doctors')">Doctors</li>
+      <li onclick="showPage('appointments')">Appointments</li>
+      <li onclick="showPage('about')">About</li>
+      <li onclick="showPage('contact')">Contact</li>
+    </ul>
+
+    <div class="auth">
+      <button id="loginBtn" onclick="showPage('login')">Login</button>
+      <button id="signupBtn" onclick="showPage('signup')">Signup</button>
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <main class="content">
+
+    <section id="home" class="page active">
+      <h1>Welcome to HealthCare Clinic</h1>
+      <p>Health is Important.</p>
+    </section>
+
+    <section id="signup" class="page">
+      <h2>Signup</h2>
+      <form onsubmit="signup(event)">
+        <input id="name" placeholder="Full Name" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <input id="password" type="password" placeholder="Password" required>
+        <input id="confirm" type="password" placeholder="Confirm Password" required>
+        <input id="phone" placeholder="Contact Number" required>
+        <button>Register</button>
+      </form>
+    </section>
+
+    <section id="login" class="page">
+      <h2>Login</h2>
+      <form onsubmit="login(event)">
+        <input id="loginEmail" type="email" placeholder="Email" required>
+        <input id="loginPassword" type="password" placeholder="Password" required>
+        <button>Login</button>
+      </form>
+    </section>
+
+    <section id="doctors" class="page">
+      <h2>Doctors</h2>
+      <input id="doctorSearch" placeholder="Search doctor" onkeyup="searchDoctor()">
+      <div class="card doctor">Dr. Anil – Cardiologist</div>
+      <div class="card doctor">Dr. Suma – Gynecologist</div>
+      <div class="card doctor">Dr. Munendra – Dermatologist</div>
+    </section>
+
+    <section id="appointments" class="page">
+      <h2>Book Appointment</h2>
+      <form onsubmit="bookAppointment(event)">
+        <input placeholder="Patient Name" required>
+        <select>
+          <option>Dr. Anil</option>
+          <option>Dr. Suma</option>
+          <option>Dr. Munendra</option>
+        </select>
+        <input type="datetime-local" required>
+        <textarea placeholder="Reason"></textarea>
+        <button>Book</button>
+      </form>
+    </section>
+
+    <section id="about" class="page">
+      <h2>About Clinic</h2>
+      <p>HealthCare services since 2010.</p>
+    </section>
+
+    <section id="contact" class="page">
+      <h2>Contact Us</h2>
+      <form onsubmit="contact(event)">
+        <input placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" required></textarea>
+        <button>Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 HealthCare Clinic. All Rights Reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
